@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Destinations | Kyrgyzstan Celestial</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@200;400;600;800&family=Playfair+Display:ital,wght@1,400;1,700&display=swap');
+        
+        :root {
+            --nature-dark: #020606;
+            --emerald-glow: #10b981;
+            --emerald-deep: #064e3b;
+        }
+
+        body { 
+            font-family: 'Plus Jakarta Sans', sans-serif; 
+            background-color: var(--nature-dark); 
+            color: #f1f5f9;
+            overflow-x: hidden;
+            cursor: none; 
+        }
+
+        .serif { font-family: 'Playfair Display', serif; }
+
+        /* Custom Cursor from Image System */
+        #cursor-dot {
+            width: 6px; height: 6px; background: white;
+            position: fixed; pointer-events: none; z-index: 10000; border-radius: 50%;
+            transform: translate(-50%, -50%);
+        }
+        #cursor-outline {
+            width: 40px; height: 40px; border: 1px solid var(--emerald-glow);
+            position: fixed; pointer-events: none; z-index: 10000; border-radius: 50%;
+            transform: translate(-50%, -50%);
+            transition: width 0.3s, height 0.3s, background 0.3s, border 0.3s;
+        }
+
+        /* Glassmorphism Cards */
+        .glass { 
+            background: rgba(255, 255, 255, 0.02); 
+            backdrop-filter: blur(15px); 
+            border: 1px solid rgba(255, 255, 255, 0.08); 
+        }
+
+        .destination-card {
+            transition: all 0.6s cubic-bezier(0.165, 0.84, 0.44, 1);
+        }
+        .destination-card:hover {
+            transform: translateY(-10px);
+            border-color: var(--emerald-glow);
+            background: rgba(16, 185, 129, 0.05);
+        }
+
+        /* The Button Style from your Image */
+        .btn-exp {
+            background: linear-gradient(135deg, #065f46 0%, #10b981 100%);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .btn-exp:hover {
+            transform: scale(1.05);
+            box-shadow: 0 0 20px rgba(16, 185, 129, 0.4);
+        }
+
+        .grain {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background-image: url("https://grainy-gradients.vercel.app/noise.svg");
+            opacity: 0.03; pointer-events: none; z-index: 9999;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="grain"></div>
+    <div id="cursor-dot"></div>
+    <div id="cursor-outline"></div>
+
+    <nav class="fixed w-full z-[100] glass border-b border-white/5 px-8 py-4 flex justify-between items-center">
+        <div class="flex items-center gap-4">
+            <div class="w-10 h-10 bg-emerald-500 rounded-xl flex items-center justify-center shadow-[0_0_20px_rgba(16,185,129,0.4)]">
+                <span class="text-white font-black">K</span>
+            </div>
+            <span class="text-sm font-bold tracking-[0.5em] text-white hidden lg:block">KYRGYZSTAN</span>
+        </div>
+        <div class="flex space-x-8 md:space-x-12 text-[10px] font-bold uppercase tracking-[0.2em] items-center">
+            <a href="index.html" class="text-white/60 hover:text-emerald-400 transition-all">Home</a>
+            <a href="about.html" class="text-white/60 hover:text-emerald-400 transition-all">The Spirit</a>
+            <a href="history.html" class="text-emerald-400">Destinations</a>
+            <a href="booking.html" class="btn-exp px-8 py-3 rounded-full text-white text-[10px] font-black uppercase magnetic-btn">Book Now</a>
+        </div> 
+    </nav>
+
+    <section class="pt-40 pb-20 px-10 text-center">
+        <div class="flex justify-center items-center gap-4 mb-6" data-aos="fade-down">
+            <div class="h-[1px] w-12 bg-emerald-500"></div>
+            <span class="text-emerald-400 text-xs font-bold tracking-widest uppercase">The Celestial Map</span>
+            <div class="h-[1px] w-12 bg-emerald-500"></div>
+        </div>
+        <h1 class="text-6xl md:text-8xl font-black serif italic" data-aos="zoom-in">
+            Top <span class="text-white not-italic opacity-90">Places.</span>
+        </h1>
+    </section>
+
+    <section class="max-w-7xl mx-auto px-6 pb-40">
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+            
+            <div class="glass destination-card rounded-[2.5rem] p-8" data-aos="fade-up">
+                <div class="h-64 rounded-[2rem] overflow-hidden mb-6">
+                    <img src="https://images.unsplash.com/photo-1624314138470-5a2f24623f10?q=80&w=1200" class="w-full h-full object-cover" alt="Issyk-Kul">
+                </div>
+                <span class="text-emerald-500 font-bold text-[10px] tracking-widest uppercase">Ancient Waters</span>
+                <h3 class="text-3xl font-bold serif italic text-white mt-2 mb-4">Issyk-Kul Lake</h3>
+                <p class="text-slate-400 text-sm leading-relaxed mb-6">The "Pearl of Central Asia." This saline lake never freezes, offering a warm heart amidst snow-capped peaks.</p>
+                <a href="booking.html" class="text-[10px] font-black uppercase tracking-widest border-b-2 border-emerald-500/20 pb-1 hover:border-emerald-400 transition-all inline-block">Plan Expedition</a>
+            </div>
+
+            <div class="glass destination-card rounded-[2.5rem] p-8" data-aos="fade-up" data-aos-delay="100">
+                <div class="h-64 rounded-[2rem] overflow-hidden mb-6">
+                    <img src="https://tse1.mm.bing.net/th/id/OIP.JFzkI_DFvJHjwR6vr-w6IgHaE8?rs=1&pid=ImgDetMain&o=7&rm=3" class="w-full h-full object-cover" alt="Ala Archa">
+                </div>
+                <span class="text-emerald-500 font-bold text-[10px] tracking-widest uppercase">Alpine Peaks</span>
+                <h3 class="text-3xl font-bold serif italic text-white mt-2 mb-4">Ala Archa Park</h3>
+                <p class="text-slate-400 text-sm leading-relaxed mb-6">A paradise for climbers and seekers of fresh alpine air, located just a short journey from the capital.</p>
+                <a href="booking.html" class="text-[10px] font-black uppercase tracking-widest border-b-2 border-emerald-500/20 pb-1 hover:border-emerald-400 transition-all inline-block">Plan Expedition</a>
+            </div>
+
+            <div class="glass destination-card rounded-[2.5rem] p-8" data-aos="fade-up" data-aos-delay="200">
+                <div class="h-64 rounded-[2rem] overflow-hidden mb-6">
+                    <img src="https://tse3.mm.bing.net/th/id/OIP.-9LVd9fGn2UcjdXTtPsIrgHaEK?rs=1" class="w-full h-full object-cover" alt="Song-Kul">
+                </div>
+                <span class="text-emerald-500 font-bold text-[10px] tracking-widest uppercase">Nomadic Soul</span>
+                <h3 class="text-3xl font-bold serif italic text-white mt-2 mb-4">Song-Kul Lake</h3>
+                <p class="text-slate-400 text-sm leading-relaxed mb-6">Live with shepherds in yurts at 3,000m+. Experience the stars touching the earth in total silence.</p>
+                <a href="booking.html" class="text-[10px] font-black uppercase tracking-widest border-b-2 border-emerald-500/20 pb-1 hover:border-emerald-400 transition-all inline-block">Plan Expedition</a>
+            </div>
+
+            <div class="lg:col-span-3 glass destination-card rounded-[3.5rem] p-10 flex flex-col md:flex-row items-center gap-10" data-aos="fade-up">
+                <div class="w-full md:w-1/2 h-80 rounded-[2.5rem] overflow-hidden">
+                    <img src="https://images.unsplash.com/photo-1527549993586-dff825b37782?q=80&w=1200" class="w-full h-full object-cover" alt="Tash Rabat">
+                </div>
+                <div class="w-full md:w-1/2">
+                    <i data-lucide="map-pin" class="text-emerald-400 mb-4 w-8 h-8"></i>
+                    <h3 class="text-4xl font-bold serif italic text-white mb-4">Tash Rabat Caravanserai</h3>
+                    <p class="text-slate-400 text-md leading-relaxed mb-8">A mysterious stone fortress on the Silk Road that has sheltered travelers for a thousand years.</p>
+                    <a href="booking.html" class="btn-exp px-12 py-5 rounded-full text-white text-[12px] font-black uppercase tracking-widest magnetic-btn">Book Expedition Now</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="py-20 border-t border-white/5 text-center glass">
+        <p class="text-[10px] font-bold tracking-[1em] text-emerald-500/50 uppercase">Kyrgyzstan | 2026 Celestial Edition</p>
+    </footer>
+
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>
+        AOS.init({ duration: 1200 });
+        lucide.createIcons();
+
+        // High-end Cursor Logic
+        const dot = document.getElementById('cursor-dot');
+        const outline = document.getElementById('cursor-outline');
+
+        window.addEventListener('mousemove', (e) => {
+            const posX = e.clientX;
+            const posY = e.clientY;
+            dot.style.left = `${posX}px`;
+            dot.style.top = `${posY}px`;
+            outline.animate({
+                left: `${posX}px`,
+                top: `${posY}px`
+            }, { duration: 600, fill: "forwards" });
+        });
+
+        // Hover expansions
+        document.querySelectorAll('a, .destination-card, .magnetic-btn').forEach(el => {
+            el.addEventListener('mouseenter', () => {
+                outline.style.width = '70px';
+                outline.style.height = '70px';
+                outline.style.background = 'rgba(16, 185, 129, 0.1)';
+            });
+            el.addEventListener('mouseleave', () => {
+                outline.style.width = '40px';
+                outline.style.height = '40px';
+                outline.style.background = 'transparent';
+            });
+        });
+
+        // Magnetic Button Logic
+        const magnets = document.querySelectorAll('.magnetic-btn');
+        magnets.forEach((btn) => {
+            btn.addEventListener('mousemove', (e) => {
+                const position = btn.getBoundingClientRect();
+                const x = e.pageX - position.left - position.width / 2;
+                const y = e.pageY - position.top - position.height / 2;
+                btn.style.transform = `translate(${x * 0.3}px, ${y * 0.5}px)`;
+            });
+            btn.addEventListener('mouseout', () => {
+                btn.style.transform = 'translate(0px, 0px)';
+            });
+        });
+    </script>
+</body>
+</html>

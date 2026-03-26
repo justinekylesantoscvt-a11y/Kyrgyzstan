@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Spirit of Kyrgyzstan | Heritage & Soul</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@200;400;600;800&family=Playfair+Display:ital,wght@1,400;1,700&display=swap');
+        
+        :root {
+            --nature-dark: #020606;
+            --nature-forest: #0d2823;
+            --nature-accent: #34d399;
+            --emerald-glow: rgba(52, 211, 153, 0.15);
+        }
+
+        body { 
+            font-family: 'Plus Jakarta Sans', sans-serif; 
+            background-color: var(--nature-dark); 
+            color: #e2e8f0;
+            overflow-x: hidden;
+        }
+
+        .serif { font-family: 'Playfair Display', serif; }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: var(--nature-dark); }
+        ::-webkit-scrollbar-thumb { background: #1a2e2a; border-radius: 10px; }
+
+        /* Cinematic Background Glows */
+        .spotlight {
+            position: fixed;
+            width: 60vw;
+            height: 60vw;
+            background: radial-gradient(circle, var(--emerald-glow) 0%, transparent 70%);
+            top: -20vw;
+            right: -20vw;
+            z-index: -1;
+            pointer-events: none;
+        }
+
+        /* Enhanced Glassmorphism */
+        .glass { 
+            background: rgba(13, 40, 35, 0.2); 
+            backdrop-filter: blur(20px); 
+            border: 1px solid rgba(255, 255, 255, 0.03); 
+            transition: all 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .glass:hover {
+            border-color: rgba(52, 211, 153, 0.2);
+            background: rgba(13, 40, 35, 0.35);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.4);
+        }
+
+        /* Professional Button Upgrade */
+        .btn-exp {
+            background: linear-gradient(135deg, #065f46 0%, #10b981 100%);
+            transition: all 0.4s cubic-bezier(0.23, 1, 0.32, 1);
+            letter-spacing: 0.2em;
+            position: relative;
+            z-index: 1;
+        }
+
+        .btn-exp::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(135deg, #10b981 0%, #065f46 100%);
+            opacity: 0;
+            transition: opacity 0.4s ease;
+            z-index: -1;
+            border-radius: inherit;
+        }
+
+        .btn-exp:hover::before { opacity: 1; }
+        .btn-exp:hover { transform: translateY(-3px); box-shadow: 0 10px 25px rgba(16, 185, 129, 0.3); }
+
+        /* Image Reveal Mask */
+        .img-mask {
+            overflow: hidden;
+            border-radius: 2rem;
+            position: relative;
+        }
+        .img-mask img {
+            transition: transform 1.2s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .img-mask:hover img { transform: scale(1.08); }
+
+        .vertical-text {
+            writing-mode: vertical-rl;
+            text-orientation: mixed;
+        }
+    </style>
+</head>
+<body class="selection:bg-emerald-500/30">
+
+    <div class="spotlight"></div>
+
+    <nav class="fixed w-full z-[100] glass border-b border-white/5 px-8 py-4 flex justify-between items-center">
+        <div class="flex items-center gap-4">
+            <div class="w-10 h-10 bg-emerald-500 rounded-xl flex items-center justify-center shadow-[0_0_20px_rgba(16,185,129,0.4)]">
+                <span class="text-white font-black">K</span>
+            </div>
+            <span class="text-sm font-bold tracking-[0.5em] text-white hidden lg:block">KYRGYZSTAN</span>
+        </div>
+        <div class="flex space-x-8 md:space-x-12 text-[10px] font-bold uppercase tracking-[0.2em] items-center">
+            <a href="index.html" class="text-white/60 hover:text-emerald-400 transition-all">Home</a>
+            <a href="about.html" class="text-emerald-400">The Spirit</a>
+            <a href="history.html" class="text-white/60 hover:text-emerald-400 transition-all">Destinations</a>
+            <a href="booking.html" class="btn-exp px-8 py-3 rounded-full text-white text-[10px] font-black uppercase">Book Now</a>
+        </div>
+    </nav>
+
+    <header class="relative min-h-screen flex items-center justify-center px-8 overflow-hidden">
+        <div class="absolute inset-0 z-0">
+            <div class="absolute inset-0 bg-black/40 z-10"></div>
+            <img src="https://images.unsplash.com/photo-1527549993586-dff825b37782?q=80&w=2070" class="w-full h-full object-cover" alt="Kyrgyz Mountains">
+        </div>
+        
+        <div class="relative z-20 text-center max-w-4xl">
+            <span class="inline-block px-4 py-1 border border-emerald-500/30 rounded-full text-emerald-400 text-[10px] uppercase tracking-[0.4em] mb-6 backdrop-blur-md" data-aos="fade-up">
+                A 3,000 Year Odyssey
+            </span>
+            <h1 class="text-7xl md:text-[120px] font-black serif italic leading-[0.9] text-white mb-8" data-aos="fade-up" data-aos-delay="200">
+                The Silent <br> <span class="not-italic text-emerald-400">Heirs of Genghis.</span>
+            </h1>
+            <p class="text-slate-300 text-lg md:text-xl font-light max-w-2xl mx-auto leading-relaxed" data-aos="fade-up" data-aos-delay="400">
+                Where the map ends, the story begins. Explore the high-altitude heritage of the celestial mountains.
+            </p>
+        </div>
+
+        <div class="absolute bottom-10 left-1/2 -translate-x-1/2 animate-bounce opacity-40">
+            <div class="w-px h-16 bg-gradient-to-b from-white to-transparent mx-auto"></div>
+        </div>
+    </header>
+
+    <main class="max-w-7xl mx-auto px-8">
+        
+        <section class="grid grid-cols-2 md:grid-cols-4 gap-8 -mt-20 relative z-30 mb-40">
+            <div class="glass p-8 rounded-3xl text-center" data-aos="fade-up" data-aos-delay="100">
+                <p class="text-3xl font-black text-white">88</p>
+                <p class="text-[9px] uppercase tracking-widest text-emerald-500 mt-2">Mountain Ranges</p>
+            </div>
+            <div class="glass p-8 rounded-3xl text-center" data-aos="fade-up" data-aos-delay="200">
+                <p class="text-3xl font-black text-white">1,923m</p>
+                <p class="text-[9px] uppercase tracking-widest text-emerald-500 mt-2">Avg. Altitude</p>
+            </div>
+            <div class="glass p-8 rounded-3xl text-center" data-aos="fade-up" data-aos-delay="300">
+                <p class="text-3xl font-black text-white">500k</p>
+                <p class="text-[9px] uppercase tracking-widest text-emerald-500 mt-2">Epic Verses</p>
+            </div>
+            <div class="glass p-8 rounded-3xl text-center" data-aos="fade-up" data-aos-delay="400">
+                <p class="text-3xl font-black text-white">7,439m</p>
+                <p class="text-[9px] uppercase tracking-widest text-emerald-500 mt-2">Highest Peak</p>
+            </div>
+        </section>
+
+        <section class="grid lg:grid-cols-2 gap-24 items-center mb-60">
+            <div class="img-mask h-[600px]" data-aos="fade-right">
+                <img src="https://images.unsplash.com/photo-1542332213-9b5a5a3fad35?q=80&w=1000" class="w-full h-full object-cover grayscale hover:grayscale-0 transition-all duration-700" alt="Nomad History">
+            </div>
+            <div class="space-y-8" data-aos="fade-left">
+                <div class="w-20 h-1 bg-emerald-500"></div>
+                <h2 class="text-5xl font-black serif italic leading-tight">Written in <br>the Wind.</h2>
+                <p class="text-slate-400 text-lg leading-loose">
+                    The Kyrgyz people are documented as early as **201 BC** in Chinese chronicles. Originating from the Yenisei River valley in Siberia, they migrated to the Tien Shan mountains, creating a civilization that withstood the Silk Road's empires.
+                </p>
+                <div class="grid grid-cols-2 gap-4">
+                    <div class="p-6 border border-white/5 rounded-2xl hover:border-emerald-500/30 transition-colors">
+                        <h4 class="text-white font-bold mb-1">840 AD</h4>
+                        <p class="text-xs text-slate-500 uppercase tracking-widest">Great Khaganate</p>
+                    </div>
+                    <div class="p-6 border border-white/5 rounded-2xl hover:border-emerald-500/30 transition-colors">
+                        <h4 class="text-white font-bold mb-1">1991 AD</h4>
+                        <p class="text-xs text-slate-500 uppercase tracking-widest">Independence</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="mb-60">
+            <div class="text-center mb-20">
+                <h2 class="text-4xl font-black serif italic mb-4">The Nomad's Code</h2>
+                <p class="text-emerald-500 font-bold tracking-[0.3em] uppercase text-xs">Unspoken traditions of the high pastures</p>
+            </div>
+            <div class="grid md:grid-cols-3 gap-8">
+                <div class="glass p-10 rounded-[3rem] space-y-6" data-aos="fade-up">
+                    <div class="w-14 h-14 bg-emerald-500/10 rounded-2xl flex items-center justify-center text-2xl">🦅</div>
+                    <h3 class="text-xl font-bold text-white italic serif">Salbuurun</h3>
+                    <p class="text-sm text-slate-400 leading-relaxed">The ancient art of eagle hunting. A partnership of soul and sky that takes decades to master.</p>
+                </div>
+                <div class="glass p-10 rounded-[3rem] space-y-6" data-aos="fade-up" data-aos-delay="200">
+                    <div class="w-14 h-14 bg-emerald-500/10 rounded-2xl flex items-center justify-center text-2xl">🛖</div>
+                    <h3 class="text-xl font-bold text-white italic serif">The Yurt</h3>
+                    <p class="text-sm text-slate-400 leading-relaxed">The 'Boz-Ui' is a portable universe. Its lattice walls represent the strength of the community.</p>
+                </div>
+                <div class="glass p-10 rounded-[3rem] space-y-6" data-aos="fade-up" data-aos-delay="400">
+                    <div class="w-14 h-14 bg-emerald-500/10 rounded-2xl flex items-center justify-center text-2xl">📖</div>
+                    <h3 class="text-xl font-bold text-white italic serif">Manaschi</h3>
+                    <p class="text-sm text-slate-400 leading-relaxed">Oral storytellers who recite the half-million lines of the Manas Epic from memory.</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="grid lg:grid-cols-2 gap-24 items-center mb-60">
+            <div class="space-y-12" data-aos="fade-right">
+                <h2 class="text-5xl font-black serif italic leading-tight">A Feast of <br>Survival.</h2>
+                <div class="space-y-8">
+                    <div class="flex gap-6">
+                        <span class="text-emerald-400 font-black text-2xl italic serif">01.</span>
+                        <div>
+                            <h4 class="text-white font-bold text-lg">Beshbarmak</h4>
+                            <p class="text-sm text-slate-500 mt-2">Fresh lamb and hand-cut noodles. Literally "Five Fingers," meant to be shared by hand as a sign of trust.</p>
+                        </div>
+                    </div>
+                    <div class="flex gap-6">
+                        <span class="text-emerald-400 font-black text-2xl italic serif">02.</span>
+                        <div>
+                            <h4 class="text-white font-bold text-lg">Kumis</h4>
+                            <p class="text-sm text-slate-500 mt-2">Fermented mare’s milk. Slightly sour, naturally sparkling, and traditionally served to tired travelers.</p>
+                        </div>
+                    </div>
+                    <div class="flex gap-6">
+                        <span class="text-emerald-400 font-black text-2xl italic serif">03.</span>
+                        <div>
+                            <h4 class="text-white font-bold text-lg">Boorsoq</h4>
+                            <p class="text-sm text-slate-500 mt-2">Fried dough clouds. More than food, they are a prayer for the ancestors at every major ceremony.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="relative" data-aos="fade-left">
+                <div class="img-mask h-[700px]">
+                    <img src="https://images.unsplash.com/photo-1546069901-ba9599a7e63c?q=80&w=1000" class="w-full h-full object-cover" alt="Kyrgyz Delicacies">
+                </div>
+                <div class="absolute -bottom-10 -left-10 glass p-8 rounded-3xl max-w-xs">
+                    <p class="italic text-slate-300 text-sm">"In the yurt, no guest leaves with an empty cup. Hospitality is the highest law."</p>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <section class="py-40 text-center relative">
+        <div class="absolute inset-0 bg-emerald-500/10 blur-[150px] rounded-full -z-10"></div>
+        <div class="max-w-3xl mx-auto px-8" data-aos="zoom-in">
+            <h2 class="text-5xl font-black serif italic mb-8">Ready to write <br>your own chapter?</h2>
+            <div class="flex flex-col sm:flex-row gap-6 justify-center">
+                <a href="booking.html" class="btn-exp px-16 py-6 rounded-full text-white font-black uppercase text-xs">Secure Expedition</a>
+                <a href="history.html" class="glass px-16 py-6 rounded-full text-white font-black uppercase text-xs hover:bg-white/10 transition-all">Explore Destinations</a>
+            </div>
+        </div>
+    </section>
+
+    <footer class="py-12 border-t border-white/5 text-center">
+        <p class="text-[9px] font-bold tracking-[0.8em] text-white/20 uppercase">The Spirit of Kyrgyzstan • © 2026 Celestial Peaks</p>
+    </footer>
+
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>
+        AOS.init({
+            duration: 1000,
+            once: false, // Allows animations to repeat as you scroll
+            mirror: true
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Book Expedition | Kyrgyzstan Celestial</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@200;400;600;800&family=Playfair+Display:ital,wght@1,400;1,700&display=swap');
+        
+        :root {
+            --nature-dark: #020606;
+            --emerald-glow: #10b981;
+            --emerald-deep: #064e3b;
+        }
+
+        body { 
+            font-family: 'Plus Jakarta Sans', sans-serif; 
+            background-color: var(--nature-dark); 
+            color: #f1f5f9;
+            overflow-x: hidden;
+            cursor: none; 
+        }
+
+        .serif { font-family: 'Playfair Display', serif; }
+
+        /* Custom Cursor System */
+        #cursor-dot {
+            width: 6px; height: 6px; background: white;
+            position: fixed; pointer-events: none; z-index: 10000; border-radius: 50%;
+            transform: translate(-50%, -50%);
+        }
+        #cursor-outline {
+            width: 40px; height: 40px; border: 1px solid var(--emerald-glow);
+            position: fixed; pointer-events: none; z-index: 10000; border-radius: 50%;
+            transform: translate(-50%, -50%);
+            transition: width 0.3s, height 0.3s, background 0.3s, border 0.3s;
+        }
+
+        /* The Button Style from your Images (image_96fcc0 / image_969345) */
+        .btn-exp {
+            background: linear-gradient(135deg, #065f46 0%, #10b981 100%);
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 10px 30px -10px rgba(16, 185, 129, 0.5);
+        }
+        .btn-exp:hover {
+            transform: scale(1.02) translateY(-2px);
+            box-shadow: 0 15px 40px -10px rgba(16, 185, 129, 0.7);
+        }
+
+        .glass { 
+            background: rgba(255, 255, 255, 0.03); 
+            backdrop-filter: blur(20px); 
+            border: 1px solid rgba(255, 255, 255, 0.08); 
+        }
+
+        input, select {
+            background: rgba(255, 255, 255, 0.03) !important;
+            border: 1px solid rgba(255, 255, 255, 0.1) !important;
+            color: white !important;
+            transition: all 0.3s ease;
+        }
+        input:focus, select:focus {
+            border-color: var(--emerald-glow) !important;
+            background: rgba(16, 185, 129, 0.05) !important;
+            outline: none;
+        }
+
+        .grain {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background-image: url("https://grainy-gradients.vercel.app/noise.svg");
+            opacity: 0.04; pointer-events: none; z-index: 9999;
+        }
+
+        /* Map Dark Overlay */
+        .map-container {
+            filter: grayscale(1) invert(0.9) contrast(1.2);
+            opacity: 0.6;
+            transition: 0.5s ease;
+        }
+        .map-container:hover { opacity: 0.9; filter: grayscale(0.5) invert(0.9); }
+    </style>
+</head>
+<body>
+
+    <div class="grain"></div>
+    <div id="cursor-dot"></div>
+    <div id="cursor-outline"></div>
+
+    <nav class="fixed w-full z-[100] glass border-b border-white/5 px-8 py-4 flex justify-between items-center">
+        <div class="flex items-center gap-4">
+            <div class="w-10 h-10 bg-emerald-500 rounded-xl flex items-center justify-center shadow-[0_0_20px_rgba(16,185,129,0.4)]">
+                <span class="text-white font-black">K</span>
+            </div>
+            <span class="text-sm font-bold tracking-[0.5em] text-white hidden lg:block">KYRGYZSTAN</span>
+        </div>
+        <div class="flex space-x-8 md:space-x-12 text-[10px] font-bold uppercase tracking-[0.2em] items-center">
+            <a href="index.html" class="text-white/60 hover:text-emerald-400 transition-all">Home</a>
+            <a href="about.html" class="text-white/60 hover:text-emerald-400 transition-all">The Spirit</a>
+            <a href="history.html" class="text-white/60 hover:text-emerald-400 transition-all">Destinations</a>
+            <a href="booking.html" class="text-emerald-400 font-black">Booking</a>
+        </div> 
+    </nav>
+
+    <section class="min-h-screen pt-40 pb-20 px-6 flex flex-col items-center">
+        <div class="text-center mb-16" data-aos="fade-up">
+            <span class="text-emerald-500 font-bold text-[10px] tracking-[0.5em] uppercase mb-4 block">Reservation Office</span>
+            <h1 class="text-6xl md:text-8xl font-black serif italic text-white">Claim Your <span class="not-italic opacity-50">Seat.</span></h1>
+        </div>
+
+        <div class="grid lg:grid-cols-2 gap-12 max-w-7xl w-full">
+            
+            <div class="glass rounded-[3rem] p-10 md:p-14" data-aos="fade-right">
+                <h2 class="text-3xl font-bold serif italic mb-2">Start the Odyssey</h2>
+                <p class="text-slate-400 text-sm mb-10">Enter your details below. Our high-altitude guides will contact you within 24 hours.</p>
+
+                <form class="space-y-8" action="#" onsubmit="alert('Expedition request sent!'); return false;">
+                    <div class="grid md:grid-cols-2 gap-6">
+                        <div class="space-y-2">
+                            <label class="text-[10px] uppercase tracking-widest font-black text-emerald-500/60">Seeker Name</label>
+                            <input type="text" required placeholder="Full Name" class="w-full p-5 rounded-2xl">
+                        </div>
+                        <div class="space-y-2">
+                            <label class="text-[10px] uppercase tracking-widest font-black text-emerald-500/60">Email Address</label>
+                            <input type="email" required placeholder="nature@example.com" class="w-full p-5 rounded-2xl">
+                        </div>
+                    </div>
+
+                    <div class="space-y-2">
+                        <label class="text-[10px] uppercase tracking-widest font-black text-emerald-500/60">Chosen Landmark</label>
+                        <select class="w-full p-5 rounded-2xl appearance-none">
+                            <option>Issyk-Kul: The Hidden Sea</option>
+                            <option>Song-Kul: Celestial Yurts</option>
+                            <option>Ala Archa: The Frozen Peak</option>
+                            <option>Tash Rabat: Silk Road History</option>
+                        </select>
+                    </div>
+
+                    <div class="space-y-2">
+                        <label class="text-[10px] uppercase tracking-widest font-black text-emerald-500/60">Expedition Date</label>
+                        <input type="date" class="w-full p-5 rounded-2xl">
+                    </div>
+
+                    <button type="submit" class="btn-exp w-full py-6 rounded-full text-white text-[12px] font-black uppercase tracking-[0.4em] magnetic-btn">
+                        Confirm Reservation
+                    </button>
+                </form>
+            </div>
+
+            <div class="space-y-8" data-aos="fade-left">
+                <div class="glass rounded-[3rem] overflow-hidden h-96 relative group">
+                    <iframe 
+                        class="map-container w-full h-full border-none"
+                        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d1525.321!2d74.59!3d42.87!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x389eb7dc91b36981%3A0x90a8a3c483dd353b!2sBishkek%2C%20Kyrgyzstan!5e0!3m2!1sen!2s!4v1711354000000!5m2!1sen!2s" 
+                        allowfullscreen="" 
+                        loading="lazy">
+                    </iframe>
+                    <div class="absolute bottom-6 left-6 glass px-6 py-4 rounded-2xl pointer-events-none">
+                        <p class="text-[10px] font-black text-emerald-400 uppercase tracking-widest">Base Camp HQ</p>
+                        <p class="text-white text-sm">Bishkek, Chuy Ave 142</p>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-2 gap-6">
+                    <div class="glass rounded-[2.5rem] p-8 hover:border-emerald-500/40 transition-colors">
+                        <i data-lucide="phone" class="text-emerald-400 mb-4"></i>
+                        <h4 class="font-bold text-white mb-1">Direct Line</h4>
+                        <p class="text-slate-400 text-xs">+996 555 123 456</p>
+                    </div>
+                    <div class="glass rounded-[2.5rem] p-8 hover:border-emerald-500/40 transition-colors">
+                        <i data-lucide="mail" class="text-emerald-400 mb-4"></i>
+                        <h4 class="font-bold text-white mb-1">Inquiries</h4>
+                        <p class="text-slate-400 text-xs">explore@kyrgyz.kg</p>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <footer class="py-20 border-t border-white/5 text-center glass">
+        <p class="text-[10px] font-bold tracking-[1em] text-emerald-500/50 uppercase">Kyrgyzstan | 2026 Celestial Edition</p>
+    </footer>
+
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>
+        AOS.init({ duration: 1200 });
+        lucide.createIcons();
+
+        // High-end Cursor Logic
+        const dot = document.getElementById('cursor-dot');
+        const outline = document.getElementById('cursor-outline');
+
+        window.addEventListener('mousemove', (e) => {
+            const posX = e.clientX;
+            const posY = e.clientY;
+            dot.style.left = `${posX}px`;
+            dot.style.top = `${posY}px`;
+            outline.animate({
+                left: `${posX}px`,
+                top: `${posY}px`
+            }, { duration: 600, fill: "forwards" });
+        });
+
+        // Hover expansions for form and buttons
+        document.querySelectorAll('a, button, input, select, .magnetic-btn').forEach(el => {
+            el.addEventListener('mouseenter', () => {
+                outline.style.width = '70px';
+                outline.style.height = '70px';
+                outline.style.background = 'rgba(16, 185, 129, 0.1)';
+                outline.style.borderColor = 'white';
+            });
+            el.addEventListener('mouseleave', () => {
+                outline.style.width = '40px';
+                outline.style.height = '40px';
+                outline.style.background = 'transparent';
+                outline.style.borderColor = 'var(--emerald-glow)';
+            });
+        });
+
+        // Magnetic Button Effect for "Confirm Reservation"
+        const magnets = document.querySelectorAll('.magnetic-btn');
+        magnets.forEach((btn) => {
+            btn.addEventListener('mousemove', (e) => {
+                const position = btn.getBoundingClientRect();
+                const x = e.pageX - position.left - position.width / 2;
+                const y = e.pageY - position.top - position.height / 2;
+                btn.style.transform = `translate(${x * 0.2}px, ${y * 0.4}px)`;
+            });
+            btn.addEventListener('mouseout', () => {
+                btn.style.transform = 'translate(0px, 0px)';
+            });
+        });
+    </script>
+</body>
+</html>
